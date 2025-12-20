@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Priyansh Raj Mahendra — Quantitative Finance & Software</title>
+  <meta name="description" content="Priyansh Raj Mahendra — MSc Quantitative Finance student, software engineer, and researcher. Links to GitHub, LinkedIn and a downloadable LaTeX CV." />
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#fbfbfb; --card:#ffffff; --muted:#6b7280; --accent:#0f172a;
+      --maxw:760px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;background:var(--bg);color:var(--accent);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;line-height:1.45}
+
+    .wrap{max-width:var(--maxw);margin:48px auto;padding:28px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.95));box-shadow:0 6px 30px rgba(15,23,42,0.06)}
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:18px}
+    h1{font-family:Merriweather,serif;margin:0;font-weight:700;font-size:1.6rem}
+    .meta{color:var(--muted);font-size:0.92rem}
+
+    .links a{margin-left:12px;text-decoration:none;color:var(--muted);font-size:0.92rem}
+    .links a:hover{color:var(--accent)}
+
+    main{margin-top:20px}
+    section{padding:16px 0;border-top:1px solid #f1f5f9}
+    section:first-of-type{border-top:0;padding-top:8px}
+
+    h2{font-family:Merriweather,serif;font-size:1.05rem;margin:0 0 8px 0}
+    p.lead{color:var(--muted);margin:0 0 8px 0}
+
+    .row{display:grid;grid-template-columns:1fr;gap:12px}
+    .item{padding:6px 0}
+    .muted{color:var(--muted);font-size:0.95rem}
+
+    ul{margin:6px 0 0 1rem;padding:0;color:var(--muted)}
+    .small{font-size:0.92rem}
+
+    .cta{display:flex;gap:10px;align-items:center}
+    .btn{border:1px solid rgba(15,23,42,0.08);padding:8px 12px;border-radius:8px;background:transparent;font-size:0.95rem;cursor:pointer}
+    .btn:hover{transform:translateY(-1px)}
+
+    footer{margin-top:20px;color:var(--muted);font-size:0.85rem;text-align:center}
+
+    @media(min-width:760px){.row{grid-template-columns:repeat(2,1fr)} header{align-items:flex-end}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Priyansh Raj Mahendra</h1>
+        <div class="meta">MSc Quantitative Finance — researcher & software engineer</div>
+        <div class="meta" style="margin-top:6px">priyanshmahendra@gmail.com &nbsp; | &nbsp; +91 81207 50452</div>
+      </div>
+
+      <div class="links">
+        <a href="https://github.com/priyanshrm" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub</a>
+        <a href="https://www.linkedin.com/in/priyanshrajmahendra/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">LinkedIn</a>
+        <button class="btn" id="downloadCv">Download CV (.tex)</button>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <p class="lead">I build quantitative tools and pragmatic software — models that explain, code that scales. Currently pursuing an MSc in Quantitative Finance at Ahmedabad University (Jul 2025 — Present). Previously worked on automation and data systems at Shell and early-stage analytics at CloutFlow.</p>
+      </section>
+
+      <section>
+        <div class="row">
+          <div>
+            <h2>Education</h2>
+            <div class="item small"><strong>Ahmedabad University</strong>, Ahmedabad — <span class="muted">MSc Quantitative Finance (Jul 2025 — Present)</span></div>
+            <div class="item small"><strong>Amity University</strong>, Noida — <span class="muted">B.Tech in Computer Science (Jul 2019 — May 2023)</span></div>
+          </div>
+
+          <div>
+            <h2>Experience</h2>
+            <div class="item small"><strong>Shell India</strong>, Bengaluru — <span class="muted">Associate Software Engineer, Intelligent Automation (Aug 2023 — Jun 2025)</span>
+              <ul>
+                <li>Built 10+ automation workflows across 5+ functions; maintained 20+ bots with 99% uptime.</li>
+                <li>Reduced manual effort by ~40% through robust error handling and monitoring.</li>
+              </ul>
+            </div>
+
+            <div class="item small" style="margin-top:8px"><strong>CloutFlow (Intern)</strong>, Noida — <span class="muted">Data Analysis (Jun 2022 — Aug 2022)</span>
+              <ul>
+                <li>Automated data extraction & constructed a centralized master database.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Selected Projects</h2>
+        <div class="item small"> <strong>Simulation of Economic Mobility (Markov Chain)</strong> — transition matrices from AIDIS 2019 used to model income mobility under policy scenarios.</div>
+        <div class="item small"> <strong>Equally Weighted Sensex Index</strong> — constructed and benchmarked an equally weighted Sensex to study volatility (Bloomberg data).</div>
+        <div class="item small"> <strong>Live Portfolio Integration (Zerodha Kite API)</strong> — streamed portfolio data for natural-language queries.</div>
+        <div class="item small"> <strong>Portfolio Risk & Return Analysis</strong> — compared IT-only vs IT+Gold portfolios using real market data.</div>
+      </section>
+
+      <section>
+        <div class="row">
+          <div>
+            <h2>Skills</h2>
+            <div class="item small">Python, C++, C</div>
+            <div class="item small">Git / GitHub · VS Code · MS Office</div>
+            <div class="item small">MySQL · PostgreSQL · MongoDB</div>
+          </div>
+
+          <div>
+            <h2>Interests & Certs</h2>
+            <div class="item small">AI · Data Structures · Quantitative Finance · Football</div>
+            <div class="item small">Bloomberg Finance Fundamentals · Mathematical Statistics for Data Science (Udemy)</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Contact</h2>
+        <p class="small muted">Find me on <a href="https://github.com/priyanshrm" target="_blank" rel="noopener noreferrer">GitHub</a> or <a href="https://www.linkedin.com/in/priyanshrajmahendra/" target="_blank" rel="noopener noreferrer">LinkedIn</a>. Email: <a href="mailto:priyanshmahendra@gmail.com">priyanshmahendra@gmail.com</a></p>
+      </section>
+
+    </main>
+
+    <footer>
+      <div>Made with clarity — minimal, academic, and unpretentious.</div>
+    </footer>
+  </div>
+
+  <script>
+    // LaTeX CV text (exact content you provided). Kept as a template literal so users can download directly.
+    const latexCV = `\\documentclass[10pt,a4paper]{article}
+
+% -------------------- Packages --------------------
+\\usepackage[a4paper,margin=1in]{geometry}
+\\usepackage{enumitem}
+\\usepackage{titlesec}
+\\usepackage{hyperref}
+\\usepackage{tabularx}
+\\usepackage{setspace}
+\\pagestyle{empty}
+
+
+% -------------------- Formatting --------------------
+\\setlength{\\parindent}{0pt}
+\\setlist[itemize]{noitemsep, topsep=2pt}
+\\titleformat{\\section}{\\large\\bfseries}{}{0em}{}[\\titlerule]
+
+\\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue
+}
+
+% -------------------- Document --------------------
+\\begin{document}
+
+\\begin{center}
+    {\\LARGE \\textbf{Priyansh Raj Mahendra}} \\\\[4pt]
+    \\href{mailto:priyanshmahendra@gmail.com}{priyanshmahendra@gmail.com}
+    $|$
+    \\href{https://github.com/priyanshrm}{Github}
+    $|$
+    \\href{https://www.linkedin.com/in/priyanshrajmahendra/}{LinkedIn}
+    $|$
+    +91 81207 50452
+\\end{center}
+
+
+\\vspace{0.21cm}
+
+% ==================== EDUCATION ====================
+\\section{Education}
+
+\\textbf{Ahmedabad University}, Ahmedabad, India \\hfill Jul 2025 -- Present \\\\nMaster of Science in Quantitative Finance \\hfill (Cumulative GPA: 3.71/4.00)
+
+\\vspace{4pt}
+
+\\textbf{Amity University}, Noida, India \\hfill Jul 2019 -- May 2023 \\\\nBachelor of Technology in Computer Science \\hfill (CGPA: 7.5/10)
+
+
+% ==================== EXPERIENCE ====================
+\\section{Work Experience}
+
+\\textbf{Shell India}, Bengaluru, India \\hfill Aug 2023 -- Jun 2025 \\\\n\\textit{Associate Software Engineer, Intelligent Automation}
+\\begin{itemize}
+    \\item Built 10+ automation workflows across 5+ business functions, improving operational efficiency.
+    \\item Managed 20+ automation bots using Control Room, Scheduler, and Queue with 99\\% uptime.
+    \\item Resolved 100+ exceptions using advanced error-handling, reducing manual effort by 40\\%.
+    \\item Collaborated with several cross-functional teams to deliver deployments ahead of schedule.
+\\end{itemize}
+
+\\vspace{4pt}
+
+\\textbf{CloutFlow (SaaS Platform)}, Noida, India \\hfill Jun 2022 -- Aug 2022 \\\\n\\textit{Intern, Data Analysis}
+\\begin{itemize}
+    \\item Used Python automation scripts to extract, clean, and process data from various sources.
+    \\item Created centralized master database, improving data accessibility and consistency.
+\\end{itemize}
+
+% ==================== ACTIVITIES ====================
+\\section{Extracurricular Activities \\& Positions of Responsibility}
+
+\\textbf{Charity Hat NGO}, Noida \\hfill Jan 2022 -- Mar 2022 \\\\n\\textit{Social Worker}: Developed decision-making and problem-solving skills through field-level social engagement.
+
+\\vspace{2pt}
+
+\\textbf{IUCEE Educational Society}, Noida \\hfill Aug 2019 -- Dec 2021 \\\\n\\textit{Community Member}: Organized 12+ educational events with a 100\\% execution rate and secured speakers from leading multinational companies.
+
+
+% ==================== PROJECTS ====================
+\\section{Projects}
+
+\\textbf{Simulation of Economic Mobility using Markov Chain Model} \\\\nConstructed transition matrices from AIDIS 2019 household survey data to simulate income mobility across low, middle, and high income classes under baseline and policy-intervention scenarios.
+\\vspace{3pt}
+
+\\textbf{Equally Weighted Sensex Index Construction} \\\\nConstructed and benchmarked an equally weighted Sensex index using Bloomberg data to study volatility.
+
+\\vspace{3pt}
+\\textbf{Live Portfolio Integration with Zerodha Kite API} \\\\nStreamed live portfolio data into VS Code, enabling natural language portfolio queries.
+\\vspace{3pt}
+
+\\textbf{Portfolio Risk and Return Analysis in Python} \\\\nCompared IT-only and IT-plus-gold portfolios using real market data, demonstrating improved risk-adjusted performance through asset diversification.
+
+% ==================== SKILLS ====================
+\\section{Skills \\& Interests}
+
+\\textbf{Programming Languages:} Python, C++, C \\\\n\\textbf{Tools:} Git/GitHub, VS Code, MS Office 365 (Word, Excel, PowerPoint) \\\\n\\textbf{Databases:} MySQL, PostgreSQL, MongoDB \\\\n\\textbf{Interests:} AI, Data Structures, Quantitative Finance, Watching and playing football\\\\
+\\textbf{Certification:} Bloomberg Finance Fundamentals (BFF), Mathematical Statistics for Data Science (Udemy)
+
+\\end{document}`;
+
+    // Download helper
+    document.getElementById('downloadCv').addEventListener('click', function(){
+      const blob = new Blob([latexCV], {type: 'text/x-tex'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'Priyansh_Raj_Mahendra_CV.tex';
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>
