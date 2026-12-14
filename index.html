@@ -1,651 +1,167 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Priyansh Raj Mahendra — Quantitative Finance & Software</title>
-  <meta name="description" content="Priyansh Raj Mahendra — MSc Quantitative Finance student, software engineer, and researcher." />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Crimson+Pro:wght@400;600;700&display=swap" rel="stylesheet">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Priyansh Raj Mahendra</title>
+<meta name="description" content="Priyansh Raj Mahendra. MSc student in quantitative finance at Ahmedabad University.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafafa;
+    --text: #1a1a1a;
+    --muted: #5c5c5c;
+    --rule: #dcdcdc;
+    --serif: "Newsreader", Charter, "Iowan Old Style", Georgia, serif;
+    --mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #17171a; --text: #e6e6e6; --muted: #a0a0a0; --rule: #34343a; }
+  }
+  * { box-sizing: border-box; }
+  html { font-size: 18px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--serif);
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+  }
+  main, footer { max-width: 720px; margin: 0 auto; padding: 0 1.25rem; }
+  main { padding-top: 4rem; }
 
-    :root {
-      --bg-primary: #f8f9fa;
-      --bg-secondary: #ffffff;
-      --bg-card: #ffffff;
-      --accent: #1a365d;
-      --accent-light: #2c5282;
-      --accent-lighter: #4a6fa5;
-      --text-primary: #1a202c;
-      --text-secondary: #4a5568;
-      --text-muted: #718096;
-      --border: #e2e8f0;
-      --shadow: rgba(0, 0, 0, 0.08);
-    }
+  a { color: inherit; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 0.2em; }
+  a:hover, a:focus-visible { text-decoration-color: currentColor; }
+  a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--bg-primary);
-      color: var(--text-primary);
-      line-height: 1.7;
-      overflow-x: hidden;
-    }
+  h1 { font-size: 2rem; font-weight: 600; line-height: 1.2; margin: 0 0 0.25rem; }
+  h2 { font-size: 1.1rem; font-weight: 600; margin: 3rem 0 1rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--rule); }
+  p { margin: 0 0 1rem; }
 
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 2rem;
-      position: relative;
-    }
+  .affil, .links { margin: 0; }
+  .affil { color: var(--muted); }
+  .links { margin-top: 0.75rem; }
+  .links a + a { margin-left: 1.1rem; }
 
-    header {
-      padding: 4rem 0 3rem;
-      animation: fadeInDown 0.8s ease;
-      border-bottom: 2px solid var(--border);
-      margin-bottom: 3rem;
-    }
+  .quote { color: var(--muted); font-style: italic; margin-top: 1.5rem; }
 
-    .hero {
-      text-align: center;
-      margin-bottom: 2rem;
-    }
+  .entry { display: grid; grid-template-columns: 8.5rem 1fr; column-gap: 1.25rem; margin-bottom: 1.25rem; }
+  .date { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); padding-top: 0.5em; }
+  .entry p { margin: 0; }
+  .title { font-weight: 600; }
+  .detail { color: var(--muted); }
+  .tag { font-family: var(--mono); font-size: 0.75rem; margin-left: 0.4rem; white-space: nowrap; }
 
-    .hero h1 {
-      font-family: 'Crimson Pro', serif;
-      font-size: clamp(2.5rem, 5vw, 3.5rem);
-      font-weight: 700;
-      margin-bottom: 1rem;
-      color: var(--accent);
-      letter-spacing: -0.02em;
-    }
+  footer { margin-top: 4rem; padding-top: 1rem; padding-bottom: 3rem; color: var(--muted); font-size: 0.85rem; }
+  footer p { margin: 0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.25rem 1rem; border-top: 1px solid var(--rule); padding-top: 1rem; }
+  footer .mono { font-family: var(--mono); font-size: 0.75rem; }
 
-    .hero-subtitle {
-      font-size: 1.15rem;
-      color: var(--text-secondary);
-      margin-bottom: 0.75rem;
-      font-weight: 500;
-    }
-
-    .hero-contact {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      margin-top: 1rem;
-    }
-
-    .hero-contact a {
-      color: var(--accent-light);
-      text-decoration: none;
-      transition: color 0.3s;
-    }
-
-    .hero-contact a:hover {
-      color: var(--accent);
-      text-decoration: underline;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      margin-top: 2rem;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      padding: 0.75rem 1.5rem;
-      border-radius: 6px;
-      text-decoration: none;
-      font-weight: 500;
-      transition: all 0.3s;
-      border: 2px solid var(--accent);
-      background: var(--bg-secondary);
-      color: var(--accent);
-      cursor: pointer;
-      font-size: 0.95rem;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-      background: var(--accent);
-      color: white;
-      box-shadow: 0 4px 12px var(--shadow);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: white;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-light);
-      border-color: var(--accent-light);
-    }
-
-    .intro {
-      max-width: 900px;
-      margin: 0 auto 4rem;
-      padding: 2.5rem;
-      background: var(--bg-card);
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      box-shadow: 0 2px 8px var(--shadow);
-      font-size: 1.05rem;
-      line-height: 1.8;
-      color: var(--text-secondary);
-      animation: fadeInUp 0.8s ease 0.2s both;
-    }
-
-    .section {
-      margin-bottom: 4rem;
-      animation: fadeInUp 0.8s ease both;
-    }
-
-    .section-title {
-      font-family: 'Crimson Pro', serif;
-      font-size: 2rem;
-      font-weight: 700;
-      margin-bottom: 2rem;
-      color: var(--accent);
-      position: relative;
-      padding-bottom: 0.75rem;
-      border-bottom: 3px solid var(--accent);
-    }
-
-    .grid {
-      display: grid;
-      gap: 1.5rem;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 2rem;
-      transition: all 0.3s;
-      box-shadow: 0 2px 4px var(--shadow);
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 6px 16px var(--shadow);
-      border-color: var(--accent-lighter);
-    }
-
-    .card-title {
-      font-family: 'Crimson Pro', serif;
-      font-size: 1.3rem;
-      font-weight: 600;
-      margin-bottom: 0.5rem;
-      color: var(--accent);
-    }
-
-    .card-meta {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 1rem;
-      font-style: italic;
-    }
-
-    .card-content {
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-    }
-
-    .card-content ul {
-      margin-top: 0.75rem;
-      padding-left: 1.25rem;
-    }
-
-    .card-content li {
-      margin-bottom: 0.5rem;
-      color: var(--text-secondary);
-    }
-
-    .project-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent-lighter);
-      border-radius: 6px;
-      padding: 1.75rem;
-      margin-bottom: 1.5rem;
-      transition: all 0.3s;
-      box-shadow: 0 2px 4px var(--shadow);
-    }
-
-    .project-card:hover {
-      transform: translateX(8px);
-      box-shadow: 0 4px 12px var(--shadow);
-      border-left-color: var(--accent);
-    }
-
-    .project-title {
-      font-family: 'Crimson Pro', serif;
-      font-size: 1.15rem;
-      font-weight: 600;
-      margin-bottom: 0.75rem;
-      color: var(--accent);
-    }
-
-    .project-desc {
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-      line-height: 1.7;
-    }
-
-    .skills-grid {
-      display: grid;
-      gap: 1.5rem;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    }
-
-    .skill-category {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 1.75rem;
-      box-shadow: 0 2px 4px var(--shadow);
-    }
-
-    .skill-category h3 {
-      font-family: 'Crimson Pro', serif;
-      font-size: 1.1rem;
-      font-weight: 600;
-      margin-bottom: 1rem;
-      color: var(--accent);
-      letter-spacing: 0.02em;
-    }
-
-    .skill-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .tag {
-      padding: 0.5rem 1rem;
-      background: var(--bg-primary);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      font-size: 0.875rem;
-      color: var(--text-secondary);
-      transition: all 0.3s;
-    }
-
-    .tag:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: white;
-      transform: translateY(-2px);
-    }
-
-    footer {
-      text-align: center;
-      padding: 3rem 0;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      border-top: 2px solid var(--border);
-      margin-top: 4rem;
-    }
-
-    @keyframes fadeInDown {
-      from {
-        opacity: 0;
-        transform: translateY(-20px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(20px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @media (max-width: 768px) {
-      .container {
-        padding: 1rem;
-      }
-      
-      header {
-        padding: 2rem 0;
-      }
-
-      .section-title {
-        font-size: 1.5rem;
-      }
-
-      .grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+  @media (max-width: 560px) {
+    html { font-size: 17px; }
+    main { padding-top: 2.5rem; }
+    .entry { grid-template-columns: 1fr; }
+    .date { padding-top: 0; margin-bottom: 0.1rem; }
+  }
+</style>
 </head>
 <body>
-  
-  <div class="container">
-    <header>
-      <div class="hero">
-        <h1>Priyansh Raj Mahendra</h1>
-        <div class="hero-subtitle">Quantitative Finance • Software Engineering • Research</div>
-        <div class="hero-contact">
-          <a href="mailto:priyanshmahendra@gmail.com">priyanshmahendra@gmail.com</a> • +91 81207 50452
-        </div>
-        <div class="nav-links">
-          <a href="https://github.com/priyanshrm" target="_blank" class="btn" rel="noopener noreferrer">GitHub</a>
-          <a href="https://www.linkedin.com/in/priyanshrajmahendra/" target="_blank" class="btn" rel="noopener noreferrer">LinkedIn</a>
-          <button class="btn btn-primary" id="downloadCv">Download CV (.tex)</button>
-        </div>
-      </div>
-    </header>
+<main>
 
-    <div class="intro">
-      I build quantitative models and pragmatic software that bridges theory and practice. Currently pursuing an MSc in Quantitative Finance at Ahmedabad University, I bring experience from Shell's automation infrastructure and early stage analytics. My work focuses on creating tools that scale, whether modeling economic mobility through Markov chains or architecting production automation systems.
-    </div>
+<header>
+  <h1>Priyansh Raj Mahendra</h1>
+  <p class="affil">MSc student, Quantitative Finance, Ahmedabad University<br>Ahmedabad, Gujarat, India</p>
+  <p class="links">
+    <a href="mailto:priyanshmahendra@gmail.com">Email</a>
+    <a href="https://github.com/priyanshrm">GitHub</a>
+    <a href="https://www.linkedin.com/in/priyanshrajmahendra/">LinkedIn</a>
+  </p>
+</header>
 
-    <section class="section">
-      <h2 class="section-title">Education</h2>
-      <div class="grid">
-        <div class="card">
-          <div class="card-title">MSc Quantitative Finance</div>
-          <div class="card-meta">Ahmedabad University • Jul 2025 to Present</div>
-          <div class="card-content">
-            GPA: 3.71/4.00<br>
-            Focus: Financial modeling, stochastic processes, portfolio optimization
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-title">B.Tech Computer Science</div>
-          <div class="card-meta">Amity University, Noida • Jul 2019 to May 2023</div>
-          <div class="card-content">
-            CGPA: 7.5/10<br>
-            Foundation in algorithms, data structures, and software engineering
-          </div>
-        </div>
-      </div>
-    </section>
+<section id="about">
+  <h2>About</h2>
+  <p>I am a master’s student in quantitative finance at Ahmedabad University. Before this I worked for two years on process automation at Shell, and in the summer of 2026 I was a research intern at IIT Dharwad. I am interested in probability, time series and panel data methods, and in using them to study portfolios and economic mobility. I mostly write small programs to check whether a model does what I think it does.</p>
+  <p class="quote">“I would rather have questions that can’t be answered than answers that can’t be questioned.” — Richard Feynman</p>
+</section>
 
-    <section class="section">
-      <h2 class="section-title">Experience</h2>
-      <div class="grid">
-        <div class="card">
-          <div class="card-title">Associate Software Engineer</div>
-          <div class="card-meta">Shell India, Bengaluru • Aug 2023 to Jun 2025</div>
-          <div class="card-content">
-            <strong>Intelligent Automation</strong>
-            <ul>
-              <li>Designed and deployed 10+ automation workflows across 5 business functions</li>
-              <li>Maintained 20+ production bots with 99% uptime through robust monitoring</li>
-              <li>Reduced manual operational effort by 40% via advanced error handling</li>
-              <li>Collaborated cross functionally to deliver ahead of timeline</li>
-            </ul>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-title">Data Analysis Intern</div>
-          <div class="card-meta">CloutFlow, Noida • Jun 2022 to Aug 2022</div>
-          <div class="card-content">
-            <ul>
-              <li>Built Python automation pipelines for data extraction and cleaning</li>
-              <li>Constructed centralized database improving data accessibility</li>
-              <li>Streamlined analytics workflows for early stage SaaS platform</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
+<section id="work">
+  <h2>Selected work</h2>
 
-    <section class="section">
-      <h2 class="section-title">Projects</h2>
-      
-      <div class="project-card">
-        <a href="https://www.linkedin.com/posts/priyanshrajmahendra_economic-mobility-simulation-using-markov-activity-7406985560755589120-AdrR" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit;">
-          <div class="project-title">Economic Mobility Simulation Using Markov Chain Model →</div>
-          <div class="project-desc">
-            Built transition matrices from AIDIS 2019 household survey data to simulate income mobility across economic classes. Modeled baseline and policy intervention scenarios to analyze cross generational wealth dynamics using stochastic processes.
-          </div>
-        </a>
-      </div>
-
-      <div class="project-card">
-        <a href="https://github.com/priyanshrm/equally_weighted_sensex_index" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit;">
-          <div class="project-title">Equally Weighted Sensex Index Construction →</div>
-          <div class="project-desc">
-            Constructed alternative market index using Bloomberg terminal data. Benchmarked against cap weighted Sensex to study volatility characteristics and diversification benefits of equal weight methodologies.
-          </div>
-        </a>
-      </div>
-
-      <div class="project-card">
-        <a href="https://www.linkedin.com/pulse/pulling-live-portfolio-data-vs-code-zerodha-kite-mcp-copilot-gdwvc/" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit;">
-          <div class="project-title">Live Portfolio Integration with Zerodha Kite API →</div>
-          <div class="project-desc">
-            Integrated real time portfolio streaming into development environment using Zerodha's API. Built natural language query interface for portfolio analytics and position monitoring during active trading sessions.
-          </div>
-        </a>
-      </div>
-
-      <div class="project-card">
-        <a href="https://www.linkedin.com/pulse/how-diversification-impacts-portfolio-risk-return-python-mahendra-gvjjc/" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit;">
-          <div class="project-title">Portfolio Risk and Return Analysis →</div>
-          <div class="project-desc">
-            Compared IT sector portfolio against diversified IT and Gold allocation using real market data. Demonstrated improved Sharpe ratios and downside protection through quantitative risk metrics and Monte Carlo simulations.
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <section class="section">
-      <h2 class="section-title">Skills & Expertise</h2>
-      <div class="skills-grid">
-        <div class="skill-category">
-          <h3>Languages</h3>
-          <div class="skill-tags">
-            <span class="tag">Python</span>
-            <span class="tag">C++</span>
-            <span class="tag">C</span>
-            <span class="tag">SQL</span>
-          </div>
-        </div>
-        
-        <div class="skill-category">
-          <h3>Tools & Platforms</h3>
-          <div class="skill-tags">
-            <span class="tag">Git/GitHub</span>
-            <span class="tag">VS Code</span>
-            <span class="tag">Bloomberg Terminal</span>
-            <span class="tag">MS Office 365</span>
-          </div>
-        </div>
-        
-        <div class="skill-category">
-          <h3>Databases</h3>
-          <div class="skill-tags">
-            <span class="tag">MySQL</span>
-            <span class="tag">PostgreSQL</span>
-            <span class="tag">MongoDB</span>
-          </div>
-        </div>
-        
-        <div class="skill-category">
-          <h3>Interests</h3>
-          <div class="skill-tags">
-            <span class="tag">Quantitative Finance</span>
-            <span class="tag">AI/ML</span>
-            <span class="tag">Data Structures</span>
-            <span class="tag">Football</span>
-          </div>
-        </div>
-        
-        <div class="skill-category">
-          <h3>Certifications</h3>
-          <div class="skill-tags">
-            <span class="tag">Bloomberg Finance Fundamentals</span>
-            <span class="tag">Mathematical Statistics (Udemy)</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      <p>Built with precision • Designed for clarity</p>
-      <p style="margin-top: 0.5rem; font-size: 0.85rem;">© 2025 Priyansh Raj Mahendra</p>
-    </footer>
+  <div class="entry">
+    <div class="date">2025</div>
+    <p><span class="title">Economic mobility as a Markov chain.</span>
+      <span class="detail">Estimated transition matrices from the AIDIS 2019 household survey and simulated movement between income classes under a baseline and a policy-intervention scenario.</span>
+      <a class="tag" href="https://www.linkedin.com/posts/priyanshrajmahendra_economic-mobility-simulation-using-markov-activity-7406985560755589120-AdrR">[post]</a></p>
   </div>
 
-  <script>
-    const latexCV = `\\documentclass[10pt,a4paper]{article}
+  <div class="entry">
+    <div class="date">2025–26</div>
+    <p><span class="title">An equally weighted Sensex index.</span>
+      <span class="detail">Constructed the index from Bloomberg data and compared its volatility with the cap-weighted Sensex.</span>
+      <a class="tag" href="https://github.com/priyanshrm/equally_weighted_sensex_index">[code]</a></p>
+  </div>
 
-% -------------------- Packages --------------------
-\\usepackage[a4paper,margin=1in]{geometry}
-\\usepackage{enumitem}
-\\usepackage{titlesec}
-\\usepackage{hyperref}
-\\usepackage{tabularx}
-\\usepackage{setspace}
-\\pagestyle{empty}
+  <div class="entry">
+    <div class="date">2025–26</div>
+    <p><span class="title">Live portfolio data in the editor.</span>
+      <span class="detail">Streamed positions from the Zerodha Kite API into VS Code so that a portfolio can be queried in plain language.</span>
+      <a class="tag" href="https://www.linkedin.com/pulse/pulling-live-portfolio-data-vs-code-zerodha-kite-mcp-copilot-gdwvc/">[link]</a></p>
+  </div>
 
+  <div class="entry">
+    <div class="date">2025–26</div>
+    <p><span class="title">Diversification and portfolio risk.</span>
+      <span class="detail">Compared an IT-sector portfolio with an IT-and-gold allocation on market data, using Sharpe ratios, downside measures and Monte Carlo simulation.</span>
+      <a class="tag" href="https://www.linkedin.com/pulse/how-diversification-impacts-portfolio-risk-return-python-mahendra-gvjjc/">[link]</a></p>
+  </div>
+</section>
 
-% -------------------- Formatting --------------------
-\\setlength{\\parindent}{0pt}
-\\setlist[itemize]{noitemsep, topsep=2pt}
-\\titleformat{\\section}{\\large\\bfseries}{}{0em}{}[\\titlerule]
+<section id="experience">
+  <h2>Experience</h2>
 
-\\hypersetup{
-    colorlinks=true,
-    linkcolor=black,
-    urlcolor=blue
-}
+  <div class="entry">
+    <div class="date">May – Jul 2026</div>
+    <p><span class="title">Summer Research Intern,</span> Indian Institute of Technology Dharwad</p>
+  </div>
 
-% -------------------- Document --------------------
-\\begin{document}
+  <div class="entry">
+    <div class="date">Aug 2023 – Jun 2025</div>
+    <p><span class="title">Associate Software Engineer,</span> Shell, Bengaluru.
+      <span class="detail">Intelligent Automation team. Built more than ten automation workflows across five business functions and maintained about twenty bots in production, handling their exceptions and scheduling.</span></p>
+  </div>
 
-\\begin{center}
-    {\\LARGE \\textbf{Priyansh Raj Mahendra}} \\\\[4pt]
-    \\href{mailto:priyanshmahendra@gmail.com}{priyanshmahendra@gmail.com}
-    $|$
-    \\href{https://github.com/priyanshrm}{Github}
-    $|$
-    \\href{https://www.linkedin.com/in/priyanshrajmahendra/}{LinkedIn}
-    $|$
-    +91 81207 50452
-\\end{center}
+  <div class="entry">
+    <div class="date">Jun – Aug 2022</div>
+    <p><span class="title">Data Analysis Intern,</span> CloutFlow, Noida.
+      <span class="detail">Wrote Python scripts to collect and clean data from several sources, and assembled them into a single database.</span></p>
+  </div>
+</section>
 
+<section id="education">
+  <h2>Education</h2>
 
-\\vspace{0.21cm}
+  <div class="entry">
+    <div class="date">Jul 2025 – present</div>
+    <p><span class="title">MSc, Quantitative Finance,</span> Ahmedabad University. <span class="detail">GPA 3.71/4.00.</span></p>
+  </div>
 
-% ==================== EDUCATION ====================
-\\section{Education}
+  <div class="entry">
+    <div class="date">Jul 2019 – May 2023</div>
+    <p><span class="title">BTech, Computer Science,</span> Amity University, Noida. <span class="detail">CGPA 7.5/10.</span></p>
+  </div>
+</section>
 
-\\textbf{Ahmedabad University}, Ahmedabad, India \\hfill Jul 2025 -- Present \\\\
-Master of Science in Quantitative Finance \\hfill (Cumulative GPA: 3.71/4.00)
+<section id="tools">
+  <h2>Tools</h2>
+  <p>Python, C++, C, SQL (MySQL, PostgreSQL), MongoDB, LaTeX, Git, Bloomberg Terminal. Certificates in Bloomberg Finance Fundamentals and Mathematical Statistics for Data Science.</p>
+</section>
 
-\\vspace{4pt}
+</main>
 
-\\textbf{Amity University}, Noida, India \\hfill Jul 2019 -- May 2023 \\\\
-Bachelor of Technology in Computer Science \\hfill (CGPA: 7.5/10)
-
-
-% ==================== EXPERIENCE ====================
-\\section{Work Experience}
-
-\\textbf{Shell India}, Bengaluru, India \\hfill Aug 2023 -- Jun 2025 \\\\
-\\textit{Associate Software Engineer, Intelligent Automation}
-\\begin{itemize}
-    \\item Built 10+ automation workflows across 5+ business functions, improving operational efficiency.
-    \\item Managed 20+ automation bots using Control Room, Scheduler, and Queue with 99\\% uptime.
-    \\item Resolved 100+ exceptions using advanced error-handling, reducing manual effort by 40\\%.
-    \\item Collaborated with several cross-functional teams to deliver deployments ahead of schedule.
-\\end{itemize}
-
-\\vspace{4pt}
-
-\\textbf{CloutFlow (SaaS Platform)}, Noida, India \\hfill Jun 2022 -- Aug 2022 \\\\
-\\textit{Intern, Data Analysis}
-\\begin{itemize}
-    \\item Used Python automation scripts to extract, clean, and process data from various sources.
-    \\item Created centralized master database, improving data accessibility and consistency.
-\\end{itemize}
-
-% ==================== ACTIVITIES ====================
-\\section{Extracurricular Activities \\& Positions of Responsibility}
-
-\\textbf{Charity Hat NGO}, Noida \\hfill Jan 2022 -- Mar 2022 \\\\
-\\textit{Social Worker}: Developed decision-making and problem-solving skills through field-level social engagement.
-
-\\vspace{2pt}
-
-\\textbf{IUCEE Educational Society}, Noida \\hfill Aug 2019 -- Dec 2021 \\\\
-\\textit{Community Member}: Organized 12+ educational events with a 100\\% execution rate and secured speakers from leading multinational companies.
-
-
-% ==================== PROJECTS ====================
-\\section{Projects}
-
-\\textbf{Simulation of Economic Mobility using Markov Chain Model} \\\\
-Constructed transition matrices from AIDIS 2019 household survey data to simulate income mobility across low, middle, and high income classes under baseline and policy-intervention scenarios.
-\\vspace{3pt}
-
-\\textbf{Equally Weighted Sensex Index Construction} \\\\
-Constructed and benchmarked an equally weighted Sensex index using Bloomberg data to study volatility.
-
-\\vspace{3pt}
-\\textbf{Live Portfolio Integration with Zerodha Kite API} \\\\
-Streamed live portfolio data into VS Code, enabling natural language portfolio queries.
-\\vspace{3pt}
-
-\\textbf{Portfolio Risk and Return Analysis in Python} \\\\
-Compared IT-only and IT-plus-gold portfolios using real market data, demonstrating improved risk-adjusted performance through asset diversification.
-
-% ==================== SKILLS ====================
-\\section{Skills \\& Interests}
-
-\\textbf{Programming Languages:} Python, C++, C \\\\
-\\textbf{Tools:} Git/GitHub, VS Code, MS Office 365 (Word, Excel, PowerPoint) \\\\
-\\textbf{Databases:} MySQL, PostgreSQL, MongoDB \\\\
-\\textbf{Interests:} AI, Data Structures, Quantitative Finance, Watching and playing football\\\\
-\\textbf{Certification:} Bloomberg Finance Fundamentals (BFF), Mathematical Statistics for Data Science (Udemy)
-
-\\end{document}`;
-
-    document.getElementById('downloadCv').addEventListener('click', function(){
-      const blob = new Blob([latexCV], {type: 'text/x-tex'});
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; 
-      a.download = 'Priyansh_Raj_Mahendra_CV.tex';
-      document.body.appendChild(a); 
-      a.click(); 
-      a.remove();
-      URL.revokeObjectURL(url);
-    });
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.style.animationPlayState = 'running';
-        }
-      });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.section').forEach((section, index) => {
-      section.style.animationDelay = `${index * 0.1}s`;
-      observer.observe(section);
-    });
-  </script>
+<footer>
+  <p><span>© 2026 Priyansh Raj Mahendra</span><span class="mono">Last updated: 14 December 2026</span></p>
+</footer>
 </body>
 </html>
